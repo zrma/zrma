@@ -6,13 +6,18 @@ on:
   workflow_dispatch:
   # (optional) Run workflow when pushing on main
   push: {branches: ["main"]}
+permissions:
+  contents: write
+concurrency: profile-metrics
 jobs:
   github-metrics:
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
-      - uses: zrma/metrics@latest
+      - uses: zrma/metrics@366f8b9dfe3a59656c67d5dcad9950f59c9bc96d
         with:
-          token: ${{ secrets.METRICS_TOKEN }}
+          token: ${{ github.token }}
+          user: zrma
           filename: metrics.plugin.topics.svg
           base: ""
           plugin_topics: yes
